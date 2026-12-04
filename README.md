@@ -1,10 +1,47 @@
-# 轻音匣（Qingyinxia）
+<p align="center">
+  <img src="docs/assets/logo.png" alt="轻音匣图标" width="96" height="96">
+</p>
 
-> 一款**极简、极轻量消耗**的 Chrome / Microsoft Edge Manifest V3 后台音乐播放器扩展——零运行时依赖、零构建打包、零全局网页注入。把 B 站视频链接或 HTTPS 音频直链放进歌单，关掉网页和弹窗也能在后台稳稳听歌；停止或长时间暂停后自动释放后台进程，不抢电脑内存。
+<h1 align="center">轻音匣（Qingyinxia）</h1>
 
-[![Manifest V3](https://img.shields.io/badge/Chrome%20%2F%20Edge-Manifest%20V3-225d3d)](manifest.json)
-[![Zero Dependencies](https://img.shields.io/badge/Runtime%20Deps-Zero-brightgreen)](docs/ARCHITECTURE.md)
-[![GitHub Repo](https://img.shields.io/badge/GitHub-ghkkdb%2Fqingyinxia-181717)](https://github.com/ghkkdb/qingyinxia)
+<p align="center">
+  一款<strong>极简、极轻量消耗</strong>的 Chrome / Microsoft Edge Manifest V3 后台音乐播放器扩展——零运行时依赖、零构建打包、零全局网页注入。
+</p>
+
+<p align="center">
+  <a href="https://microsoftedge.microsoft.com/addons/detail/ioakgoejchefonpflpgkaacogahfapkp">
+    <img src="https://img.shields.io/badge/Microsoft%20Edge-商店直接安装-0078D7?logo=microsoftedge&logoColor=white" alt="Microsoft Edge 加载项商店">
+  </a>
+  <a href="manifest.json">
+    <img src="https://img.shields.io/badge/Chrome%20%2F%20Edge-Manifest%20V3-225d3d" alt="Manifest V3">
+  </a>
+  <a href="docs/ARCHITECTURE.md">
+    <img src="https://img.shields.io/badge/Runtime%20Deps-Zero-brightgreen" alt="Zero Runtime Dependencies">
+  </a>
+  <a href="https://github.com/ghkkdb/qingyinxia">
+    <img src="https://img.shields.io/badge/GitHub-ghkkdb%2Fqingyinxia-181717" alt="GitHub">
+  </a>
+</p>
+
+<p align="center">
+  <a href="https://microsoftedge.microsoft.com/addons/detail/ioakgoejchefonpflpgkaacogahfapkp">
+    <img src="docs/assets/promo.png" alt="轻音匣 · 浏览器后台音乐播放器" width="440">
+  </a>
+</p>
+
+> 把 B 站视频链接或 HTTPS 音频直链放进歌单，关掉网页和弹窗也能在后台稳稳听歌；停止或长时间暂停后自动释放后台进程，不抢电脑内存。
+>
+> **Microsoft Edge 加载项商店直达链接**：https://microsoftedge.microsoft.com/addons/detail/ioakgoejchefonpflpgkaacogahfapkp
+
+---
+
+## 界面预览
+
+### 弹窗播控（浅色 / 深色双主题）
+![轻音匣弹窗播控浅色与深色预览](docs/assets/screenshot-player.png)
+
+### 音乐后台（多歌单管理与批量导入）
+![轻音匣音乐后台歌单管理预览](docs/assets/screenshot-library.png)
 
 ---
 
@@ -33,7 +70,12 @@
 
 ## 安装与使用
 
-### 方式一：本地加载（开发者模式）
+### 方式一：Microsoft Edge 商店直接安装（推荐）
+直接打开 Edge 加载项商店页面点击「获取」即可安装：
+
+- https://microsoftedge.microsoft.com/addons/detail/ioakgoejchefonpflpgkaacogahfapkp
+
+### 方式二：本地加载源码（Chrome / Edge 开发者模式）
 1. 克隆本仓库：
    ```bash
    git clone https://github.com/ghkkdb/qingyinxia.git
@@ -41,7 +83,7 @@
 2. 打开 Microsoft Edge（`edge://extensions/`）或 Chrome（`chrome://extensions/`），开启右上角「开发人员模式」。
 3. 点击「加载解压缩的扩展」，选择本仓库根目录即可使用。
 
-### 方式二：导入示例歌单
+### 导入内置示例歌单
 1. 点击浏览器工具栏「轻音匣」图标，再点击右上角「首页」进入音乐后台。
 2. 点击「批量导入」，选择本仓的 [outputs/如歌如梦-B站合集.json](outputs/如歌如梦-B站合集.json) 即可一键导入。
 
