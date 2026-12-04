@@ -1,0 +1,25 @@
+{
+  "maxAgentsLines": 120,
+  "maxRuleLines": 80,
+  "excludePaths": [
+    ".git",
+    "node_modules",
+    "dist",
+    "build",
+    "builds",
+    "target",
+    ".tools",
+    "logs",
+    "release",
+    "outputs",
+    ".agents/vendor",
+    ".agents/skills/ui-ux-pro-max"
+  ],
+  "forbiddenLinkPrefixes": [
+    "logs/",
+    ".tools/",
+    "tmp/",
+    "release/"
+  ],
+  "versionFiles": []
+}

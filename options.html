@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>轻音匣 · 选项</title>
+  <link rel="icon" href="icons/icon32.png">
+  <script src="theme-init.js"></script>
+  <link rel="stylesheet" href="theme.css">
+  <link rel="stylesheet" href="options.css">
+</head>
+<body>
+  <header class="topbar">
+    <img class="brand-icon" src="icons/icon48.png" alt="" width="28" height="28">
+    <h1>音乐后台</h1>
+    <span class="product">轻音匣</span>
+    <a class="button topbar-link" href="https://github.com/ghkkdb/qingyinxia" target="_blank" rel="noopener" aria-label="访问轻音匣 GitHub 仓库" title="访问 GitHub 仓库">GitHub ↗</a>
+    <button id="theme-toggle" class="button theme-toggle" type="button" aria-label="切换到深色主题" disabled>深色</button>
+  </header>
+  <div class="workspace">
+    <aside class="sidebar" aria-labelledby="library-label">
+      <div class="library-label">
+        <h2 id="library-label">歌单</h2>
+        <button type="button" id="create" class="button">＋ 新建</button>
+      </div>
+      <nav id="lists" aria-label="歌单"></nav>
+      <div class="quality-setting">
+        <label for="quality">B 站音质</label>
+        <select id="quality"></select>
+        <p>下一次加载 B 站音轨时生效。</p>
+      </div>
+      <div class="backup-setting">
+        <h3>整库数据</h3>
+        <div class="backup-actions">
+          <button type="button" id="backup-export" class="button">整库备份</button>
+          <button type="button" id="backup-import" class="button">恢复备份</button>
+        </div>
+        <p>备份含全部歌单与偏好设置，导入时自动合并。</p>
+      </div>
+    </aside>
+    <main class="content" aria-labelledby="list-title">
+      <div class="list-header">
+        <div>
+          <h2 id="list-title">全部歌曲</h2>
+          <p id="list-meta"></p>
+        </div>
+        <div class="list-actions">
+          <button type="button" id="activate" class="button primary">在弹窗使用</button>
+          <button type="button" id="open-import" class="button">批量导入</button>
+          <button type="button" id="export" class="button">导出歌单</button>
+          <button type="button" id="rename" class="button" hidden>改名</button>
+          <button type="button" id="delete" class="button danger" hidden>删除歌单</button>
+        </div>
+      </div>
+      <p id="notice" class="message notice" role="status"></p>
+
+      <details class="add-panel" id="add-panel">
+        <summary>添加歌曲</summary>
+        <form id="add-form" class="add-form">
+          <label>音乐链接<input id="song-url" type="text" inputmode="url" placeholder="B 站链接 / BV 号 / b23.tv 短链或音频直链" maxlength="4096" autocomplete="off" required></label>
+          <label>自定义曲名 <span>（可选）</span><input id="song-title" type="text" placeholder="留空时自动取名" autocomplete="off"></label>
+          <button id="add" class="button primary" type="submit">添加</button>
+          <label class="add-parts-option"><input id="import-all-parts" type="checkbox">导入全部分集或 B 站公开合集 / 收藏夹</label>
+        </form>
+        <form id="existing-form" class="existing-form" hidden>
+          <label for="existing">从全部歌曲选择</label>
+          <select id="existing" required></select>
+          <button id="add-existing" type="submit" class="button">加入歌单</button>
+        </form>
+      </details>
+
+      <div class="track-list">
+        <div class="track-tools">
+          <label for="track-search" class="visually-hidden">搜索当前歌单</label>
+          <input id="track-search" type="search" placeholder="按曲名搜索当前歌单" autocomplete="off">
+          <label for="sort-select" class="visually-hidden">排序当前歌单</label>
+          <select id="sort-select">
+            <option value="">排序…</option>
+            <option value="title-asc">按曲名 A → Z</option>
+            <option value="title-desc">按曲名 Z → A</option>
+            <option value="reverse">反转当前顺序</option>
+          </select>
+          <p id="track-search-status" class="message" role="status"></p>
+        </div>
+        <div id="batch-bar" class="batch-bar" hidden>
+          <span id="batch-count" class="batch-count"></span>
+          <div class="batch-actions">
+            <label for="batch-target" class="visually-hidden">目标歌单</label>
+            <select id="batch-target"></select>
+            <button type="button" id="batch-add" class="button">加入歌单</button>
+            <button type="button" id="batch-remove" class="button danger">批量删除</button>
+            <button type="button" id="batch-clear" class="button">取消选择</button>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table id="tracks">
+            <thead><tr><th scope="col" class="col-select"><input id="select-all" type="checkbox" aria-label="全选当前显示歌曲"></th><th scope="col">曲名</th><th scope="col">来源</th><th scope="col" class="col-actions">操作</th></tr></thead>
+            <tbody id="track-rows"></tbody>
+          </table>
+        </div>
+        <p id="empty" class="empty" hidden>这个歌单还没有歌曲。可以添加链接，或从全部歌曲选入。</p>
+      </div>
+    </main>
+  </div>
+
+  <dialog id="dialog" aria-labelledby="dialog-title">
+    <form id="dialog-form">
+      <h2 id="dialog-title"></h2>
+      <p id="dialog-description"></p>
+      <label id="name-label" for="name">歌单名称</label>
+      <input id="name" type="text" maxlength="50" autocomplete="off">
+      <p id="dialog-error" class="message" data-error="true" role="status"></p>
+      <div class="dialog-actions">
+        <button id="cancel" type="button" class="button">取消</button>
+        <button id="confirm" type="submit" class="button primary"></button>
+      </div>
+    </form>
+  </dialog>
+  <dialog id="import-dialog" aria-labelledby="import-heading">
+    <form id="import-form">
+      <h2 id="import-heading">批量导入</h2>
+      <p id="import-target"></p>
+      <label for="import-file">选择导出的 JSON 文件</label>
+      <input id="import-file" type="file" accept=".json,application/json">
+      <label for="import-text">或粘贴 JSON 歌单</label>
+      <textarea id="import-text" rows="7" spellcheck="false" required placeholder='[{"url":"https://example.com/song.mp3","title":"可选曲名"}]'></textarea>
+      <p class="import-hint">支持单歌单 JSON 数组（<code>url</code> 必填、<code>title</code> 可选），也支持轻音匣整库备份文件。重复链接会跳过。</p>
+      <p id="import-status" class="message" role="status"></p>
+      <ul id="import-errors" hidden></ul>
+      <div class="dialog-actions">
+        <button id="close-import" type="button" class="button">关闭</button>
+        <button id="submit-import" type="submit" class="button primary">导入</button>
+      </div>
+    </form>
+  </dialog>
+  <script src="appearance.js" type="module"></script>
+  <script src="options.js" type="module"></script>
+</body>
+</html>

@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="zh-CN" class="popup-page">
+<head>
+  <meta charset="utf-8">
+  <title>轻音匣</title>
+  <link rel="icon" href="icons/icon32.png">
+  <script src="theme-init.js"></script>
+  <link rel="stylesheet" href="theme.css">
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header class="app-header">
+    <h1><img class="brand-icon" src="icons/icon48.png" alt="" width="28" height="28">轻音匣</h1>
+    <div class="header-actions">
+      <button id="theme-toggle" class="button theme-toggle" type="button" aria-label="切换到深色主题" disabled>深色</button>
+      <button id="open-options" class="button" type="button">首页</button>
+    </div>
+  </header>
+
+  <section class="player" aria-label="播放器">
+    <div class="now-playing">
+      <div class="track-details">
+        <p id="track-title" class="track-title"><span>选择一首歌</span></p>
+        <div class="track-meta">
+          <p id="status" role="status">等待播放</p>
+          <a id="source" target="_blank" rel="noopener" hidden>歌曲来源 ↗</a>
+        </div>
+      </div>
+    </div>
+    <label class="visually-hidden" for="progress">播放进度</label>
+    <input id="progress" class="range" type="range" min="0" max="0" step="0.1" value="0" disabled>
+    <div class="times" aria-hidden="true"><span id="elapsed">0:00</span><span id="duration">0:00</span></div>
+    <div class="transport">
+      <button class="skip" id="previous" type="button" aria-label="上一首" title="上一首" disabled><span class="transport-icon" aria-hidden="true"></span></button>
+      <button class="main-control" id="toggle" type="button" aria-label="播放" title="播放" disabled><span class="transport-icon" aria-hidden="true"></span></button>
+      <button class="skip" id="next" type="button" aria-label="下一首" title="下一首" disabled><span class="transport-icon" aria-hidden="true"></span></button>
+      <button class="skip" id="stop" type="button" aria-label="停止并释放" title="停止并释放" disabled><span class="transport-icon" aria-hidden="true"></span></button>
+    </div>
+    <div class="player-footer">
+      <label for="mode">播放模式<select id="mode"></select></label>
+      <label for="sleep">睡眠定时<select id="sleep"><option value="">未设置</option><option value="0" disabled>取消定时</option></select></label>
+      <div class="volume-control">
+        <button id="mute" class="mute-toggle" type="button" aria-label="静音" title="点击静音">音量</button>
+        <input id="volume" class="range volume" type="range" min="0" max="1" step="0.01" value="0.8" aria-label="音量">
+      </div>
+      <span id="sleep-time" role="status"></span>
+    </div>
+  </section>
+
+  <dialog id="add-dialog" aria-labelledby="add-heading">
+    <form id="add-form" class="add-form">
+      <h2 id="add-heading">添加歌曲</h2>
+      <label for="song-url">音乐链接</label>
+      <input id="song-url" name="url" type="text" inputmode="url" placeholder="B 站链接 / BV 号 / b23.tv 短链或音频直链" required maxlength="4096" autocomplete="off" autofocus>
+      <label for="song-title">自定义曲名 <span>（可选）</span></label>
+      <input id="song-title" name="title" type="text" placeholder="留空时自动取名" autocomplete="off">
+      <label class="checkbox-field"><input id="import-all-parts" type="checkbox">导入全部分集或 B 站公开合集 / 收藏夹</label>
+      <p class="form-status" id="form-status" role="status"></p>
+      <div class="add-actions">
+        <button id="cancel-add" class="button" type="button">取消</button>
+        <button id="save-track" class="button primary" type="submit">加入歌单</button>
+      </div>
+    </form>
+  </dialog>
+
+  <section class="library" aria-labelledby="playlist-heading">
+    <div class="library-heading">
+      <h2 id="playlist-heading" class="visually-hidden">歌单</h2>
+      <label for="active-list" class="visually-hidden">弹窗歌单</label>
+      <select id="active-list" aria-describedby="count"></select>
+      <button id="toggle-search" class="button search-toggle" type="button" aria-label="筛选当前歌单" aria-expanded="false" aria-controls="popup-search" title="筛选歌单（按 /）"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5 14 14"/></svg></button>
+      <button id="show-form" class="button add-button" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="add-dialog">＋ 添加歌曲</button>
+    </div>
+    <input id="popup-search" class="popup-search" type="search" placeholder="按曲名筛选当前歌单（Esc 关闭）" autocomplete="off" hidden>
+    <button id="quick-add" class="button quick-add" type="button" hidden><span class="quick-add-tag">＋ 收录当前页</span><span id="quick-add-title" class="quick-add-title"></span></button>
+    <p id="count"></p>
+    <p id="playlist-status" class="visually-hidden" role="status"></p>
+    <ul id="playlist"></ul>
+    <p id="empty-list" hidden>歌单为空。可在首页添加歌曲。</p>
+  </section>
+  <footer id="shortcut" hidden></footer>
+
+  <script src="appearance.js" type="module"></script>
+  <script src="popup.js" type="module"></script>
+</body>
+</html>

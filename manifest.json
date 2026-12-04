@@ -1,0 +1,39 @@
+{
+  "manifest_version": 3,
+  "name": "轻音匣",
+  "version": "0.8.2",
+  "description": "管理歌单，在后台播放 B 站音轨和音频直链。",
+  "permissions": ["activeTab", "declarativeNetRequestWithHostAccess", "offscreen", "storage", "alarms"],
+  "host_permissions": [
+    "https://api.bilibili.com/*",
+    "https://b23.tv/*",
+    "https://*.bilivideo.com/*",
+    "https://*.bilivideo.cn/*",
+    "https://*.edge.mountaintoys.cn/*"
+  ],
+  "background": { "service_worker": "background.js", "type": "module" },
+  "options_ui": { "page": "options.html", "open_in_tab": true },
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "轻音匣",
+    "default_icon": { "16": "icons/icon16.png", "32": "icons/icon32.png" }
+  },
+  "commands": {
+    "toggle-playback": {
+      "suggested_key": { "default": "Alt+Shift+M" },
+      "description": "播放或暂停音乐"
+    },
+    "next-track": {
+      "description": "播放下一首"
+    },
+    "previous-track": {
+      "description": "播放上一首"
+    }
+  }
+}

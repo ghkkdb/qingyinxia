@@ -1,0 +1,34 @@
+name: CI
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+
+jobs:
+  repo-health:
+    name: Repo Health & Guardrails
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Run repository health check
+        run: node .agents/scripts/check_repo_health.mjs --root . --strict
+
+  verify:
+    name: Syntax & Unit Tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Validate manifest.json and JS syntax
+        run: |
+          node -e "JSON.parse(require('fs').readFileSync('manifest.json', 'utf8'))"
+          for f in *.js; do node --check "$f"; done
+      - name: Run unit tests (if present)
+        run: |
+          if [ -d tests ]; then node --test; else echo "No tests/ directory yet"; fi
